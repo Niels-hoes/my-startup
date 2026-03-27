@@ -1,0 +1,46 @@
+/* css/components/card.css */
+
+/* --- 1. LE CONTENEUR (Le parent qui utilise Flexbox) --- */
+.cards {
+  display: flex;
+  flex-wrap: wrap; /* Permet aux cartes de passer à la ligne sur mobile */
+  margin-top: 50px;
+}
+
+/* --- 2. LA CARTE INDIVIDUELLE --- */
+.card {
+  display: flex;
+  align-items: center; /* Aligne verticalement l'image et le texte */
+  justify-content: space-between; /* Espace l'image et le texte */
+  background: white;
+  padding: 20px;
+  margin: 10px;
+  flex-grow: 1;      /* Prend l'espace disponible */
+  flex-basis: 250px; /* Largeur minimum par défaut */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Ombre élégante */
+  border-radius: 4px; /* Coins arrondis */
+}
+
+/* --- 3. L'IMAGE À L'INTÉRIEUR DE LA CARTE (LA CORRECTION) --- */
+.card img {
+  /* Étape A : Fixer une largeur pour l'image (par exemple 150px) */
+  width: 150px;
+
+  /* Étape B : Fixer une hauteur si tu veux qu'elle soit carrée (Optionnel) */
+  height: 150px;
+
+  /* Étape C : S'assurer que l'image ne se déforme pas (object-fit) */
+  /* cover va "recadrer" l'image pour qu'elle remplisse les 150x150px sans s'étirer */
+  object-fit: cover;
+
+  /* Étape D : Ajouter des coins arrondis pour le style (Optionnel) */
+  border-radius: 4px;
+}
+
+/* --- 4. LE TEXTE (H3) À L'INTÉRIEUR DE LA CARTE --- */
+.card h3 {
+  flex-grow: 1; /* Le texte prend le reste de l'espace dans la carte */
+  padding-left: 20px; /* Espace entre l'image et le texte */
+  color: #2D323E;
+  margin: 0;
+}
